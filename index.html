@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowmatic — Win More Jobs Without Leaving The One You're On</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #F26B21;
+            --orange-light: #FF8A47;
+            --orange-glow: rgba(242, 107, 33, 0.15);
+            --anthracite: #2A2D32;
+            --anthracite-deep: #1E2024;
+            --anthracite-light: #3A3D44;
+            --slate: #6B7280;
+            --off-white: #F8F6F3;
+            --cream: #FFF9F5;
+            --white: #FFFFFF;
+            --green: #22C55E;
+            --green-soft: rgba(34, 197, 94, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--anthracite);
+            background: var(--off-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* ===================== NAV ===================== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(42, 45, 50, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 24px rgba(0,0,0,0.15);
+        }
+        .nav-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800; font-size: 1.5rem;
+            color: var(--white); text-decoration: none;
+            display: flex; align-items: center; gap: 0.4rem;
+        }
+        .nav-logo span { color: var(--orange); }
+        .nav-cta {
+            background: var(--orange); color: var(--white);
+            padding: 0.65rem 1.5rem; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: all 0.2s ease; border: 2px solid transparent;
+        }
+        .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            background: var(--anthracite-deep);
+            padding: 8rem 2rem 5rem;
+            position: relative; overflow: hidden;
+            min-height: 100vh; display: flex; align-items: center;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(242, 107, 33, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--orange) 50%, transparent 100%);
+            opacity: 0.3;
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-inner {
+            max-width: 1140px; margin: 0 auto; position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(242, 107, 33, 0.1);
+            border: 1px solid rgba(242, 107, 33, 0.25);
+            border-radius: 100px; padding: 0.4rem 1rem;
+            font-size: 0.85rem; color: var(--orange-light); font-weight: 500;
+            margin-bottom: 1.5rem; animation: fadeInUp 0.6s ease both;
+        }
+        .hero-badge::before {
+            content: ''; width: 6px; height: 6px;
+            background: var(--orange); border-radius: 50%;
+            animation: pulse-dot 2s ease infinite;
+        }
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.6rem); font-weight: 800;
+            color: var(--white); line-height: 1.1; margin-bottom: 1.5rem;
+            letter-spacing: -0.03em; animation: fadeInUp 0.6s ease 0.1s both;
+        }
+        .hero h1 .highlight { color: var(--orange); }
+        .hero-sub {
+            font-size: 1.15rem; color: rgba(255, 255, 255, 0.65);
+            line-height: 1.7; margin-bottom: 2.5rem; max-width: 520px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+        .hero-actions {
+            display: flex; gap: 1rem; align-items: center;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+        .btn-primary {
+            background: var(--orange); color: var(--white);
+            padding: 0.9rem 2rem; border-radius: 10px;
+            text-decoration: none; font-weight: 700; font-size: 1.05rem;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: all 0.25s ease; border: none; cursor: pointer;
+            box-shadow: 0 4px 24px rgba(242, 107, 33, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--orange-light); transform: translateY(-2px);
+            box-shadow: 0 6px 32px rgba(242, 107, 33, 0.4);
+        }
+        .btn-secondary {
+            color: rgba(255, 255, 255, 0.7); text-decoration: none;
+            font-weight: 500; font-size: 0.95rem;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            transition: color 0.2s ease;
+        }
+        .btn-secondary:hover { color: var(--white); }
+
+        .hero-proof {
+            display: flex; align-items: center; gap: 1.5rem;
+            margin-top: 2.5rem; padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+        .hero-stat { text-align: left; }
+        .hero-stat-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.6rem; font-weight: 800; color: var(--orange);
+        }
+        .hero-stat-label { font-size: 0.8rem; color: rgba(255, 255, 255, 0.45); margin-top: 0.15rem; }
+        .stat-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.1); }
+
+        /* Phone mockup */
+        .hero-visual {
+            position: relative; display: flex; justify-content: center;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .phone-mockup {
+            width: 300px; background: var(--anthracite);
+            border-radius: 36px; padding: 12px;
+            border: 2px solid rgba(255,255,255,0.08);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+        }
+        .phone-screen {
+            background: #ECE5DD; border-radius: 26px; overflow: hidden;
+            aspect-ratio: 9/16.5;
+        }
+        .wa-header {
+            background: #075E54; padding: 2.2rem 1rem 0.8rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        .wa-avatar {
+            width: 32px; height: 32px; background: var(--orange);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 800; color: white;
+        }
+        .wa-name { color: white; font-size: 0.85rem; font-weight: 600; }
+        .wa-status { color: rgba(255,255,255,0.6); font-size: 0.65rem; }
+        .wa-messages { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .wa-msg {
+            max-width: 85%; padding: 0.5rem 0.7rem; border-radius: 8px;
+            font-size: 0.7rem; line-height: 1.45; position: relative;
+        }
+        .wa-msg.incoming {
+            background: white; align-self: flex-start;
+            border-top-left-radius: 2px; color: var(--anthracite);
+        }
+        .wa-msg.outgoing {
+            background: #DCF8C6; align-self: flex-end;
+            border-top-right-radius: 2px; color: var(--anthracite);
+        }
+        .wa-msg .sender { color: var(--orange); font-weight: 700; font-size: 0.65rem; margin-bottom: 0.15rem; }
+        .wa-msg .time { font-size: 0.55rem; color: rgba(0,0,0,0.35); text-align: right; margin-top: 0.2rem; }
+        .wa-action-row { display: flex; gap: 0.35rem; margin-top: 0.3rem; }
+        .wa-action-btn {
+            background: var(--orange); color: white;
+            padding: 0.35rem 0.65rem; border-radius: 6px;
+            font-size: 0.6rem; font-weight: 700; letter-spacing: 0.02em;
+        }
+        .wa-action-btn.secondary { background: rgba(0,0,0,0.06); color: var(--anthracite); }
+
+        /* Floating elements */
+        .float-notification {
+            position: absolute; top: 15%; left: -30px;
+            background: var(--anthracite); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px; padding: 0.8rem 1rem;
+            display: flex; align-items: center; gap: 0.6rem;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite; z-index: 3;
+        }
+        .float-notification .icon {
+            width: 36px; height: 36px; background: var(--green-soft);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+        .float-notification .text { font-size: 0.75rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+        .float-notification .text strong { color: var(--green); }
+        .float-hours {
+            position: absolute; bottom: 25%; right: -20px;
+            background: var(--anthracite); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px; padding: 0.8rem 1rem;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out 1.5s infinite; z-index: 3;
+        }
+        .float-hours .big {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.4rem; font-weight: 800; color: var(--orange);
+        }
+        .float-hours .label { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===================== PROBLEM ===================== */
+        .problem { padding: 6rem 2rem; background: var(--off-white); }
+        .problem-inner { max-width: 1040px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.12em; color: var(--orange); margin-bottom: 0.75rem;
+        }
+        .problem h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+            color: var(--anthracite); line-height: 1.15; margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .problem-subtitle {
+            font-size: 1.1rem; color: var(--slate); line-height: 1.7;
+            max-width: 640px; margin-bottom: 3rem;
+        }
+        .pain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .pain-card {
+            background: var(--white); border-radius: 16px; padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.06); transition: all 0.3s ease;
+        }
+        .pain-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .pain-card .stat {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.4rem; font-weight: 800; color: var(--orange); margin-bottom: 0.5rem;
+        }
+        .pain-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--anthracite); }
+        .pain-card p { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+
+        /* ===================== TWO PILLARS ===================== */
+        .pillars { padding: 6rem 2rem; background: var(--anthracite-deep); position: relative; }
+        .pillars::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .pillars-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+        .pillars .section-label { color: var(--orange-light); }
+        .pillars h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+            color: var(--white); line-height: 1.15; margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+        .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .pillar-card { border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden; }
+        .pillar-card.time { background: linear-gradient(135deg, var(--orange), #E05A10); }
+        .pillar-card.leads { background: var(--anthracite-light); border: 1px solid rgba(255,255,255,0.08); }
+        .pillar-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.5rem;
+        }
+        .pillar-card.time .pillar-icon { background: rgba(255,255,255,0.2); }
+        .pillar-card.leads .pillar-icon { background: var(--orange-glow); }
+        .pillar-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; line-height: 1.25; }
+        .pillar-card.time h3, .pillar-card.time p { color: var(--white); }
+        .pillar-card.leads h3 { color: var(--white); }
+        .pillar-card.leads p { color: rgba(255,255,255,0.6); }
+        .pillar-card p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.25rem; }
+        .pillar-card.time p { color: rgba(255,255,255,0.85); }
+        .pillar-math { background: rgba(0,0,0,0.1); border-radius: 12px; padding: 1.2rem; font-size: 0.85rem; line-height: 1.8; }
+        .pillar-card.time .pillar-math { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); }
+        .pillar-card.leads .pillar-math { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.7); }
+        .pillar-math strong { color: var(--white); }
+
+        /* ===================== HOW IT WORKS ===================== */
+        .how { padding: 6rem 2rem; background: var(--off-white); }
+        .how-inner { max-width: 1040px; margin: 0 auto; }
+        .how h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+            color: var(--anthracite); line-height: 1.15; margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+        .steps::before {
+            content: ''; position: absolute; top: 36px; left: 36px; right: 36px; height: 2px;
+            background: linear-gradient(90deg, var(--orange) 0%, rgba(242,107,33,0.15) 100%);
+        }
+        .step { text-align: center; position: relative; padding: 0 1rem; }
+        .step-number {
+            width: 72px; height: 72px; border-radius: 50%;
+            background: var(--white); border: 3px solid var(--orange);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.25rem; font-size: 1.6rem; position: relative; z-index: 2;
+        }
+        .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--anthracite); }
+        .step p { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+
+        /* ===================== ROI ===================== */
+        .roi { padding: 6rem 2rem; background: var(--cream); }
+        .roi-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+        .roi h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+            color: var(--anthracite); line-height: 1.15; margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .roi-subtitle { font-size: 1.05rem; color: var(--slate); margin-bottom: 3rem; }
+        .roi-card {
+            background: var(--anthracite-deep); border-radius: 24px; padding: 3rem;
+            text-align: left; position: relative; overflow: hidden;
+        }
+        .roi-card::before {
+            content: ''; position: absolute; top: -100px; right: -100px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(242,107,33,0.1) 0%, transparent 70%);
+        }
+        .roi-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .roi-row:last-child {
+            border-bottom: none; padding-top: 1.5rem; margin-top: 0.5rem;
+            border-top: 2px solid var(--orange);
+        }
+        .roi-label { color: rgba(255,255,255,0.6); font-size: 0.95rem; }
+        .roi-value {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+            color: var(--white); font-size: 1.1rem;
+        }
+        .roi-value.orange { color: var(--orange); font-size: 1.5rem; font-weight: 800; }
+        .roi-label.strong { color: var(--white); font-weight: 700; font-size: 1.05rem; }
+        .roi-footer { text-align: center; margin-top: 2rem; color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+        /* ===================== WEEKLY REPORT ===================== */
+        .weekly { padding: 6rem 2rem; background: var(--off-white); }
+        .weekly-inner {
+            max-width: 1040px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+        .weekly h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+            color: var(--anthracite); line-height: 1.2; margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .weekly-text p { font-size: 1rem; color: var(--slate); line-height: 1.7; margin-bottom: 1.5rem; }
+        .weekly-wa {
+            background: #ECE5DD; border-radius: 20px; padding: 1.5rem;
+            max-width: 380px; margin: 0 auto; box-shadow: 0 12px 48px rgba(0,0,0,0.08);
+        }
+        .weekly-wa-msg {
+            background: white; border-radius: 10px; padding: 1rem;
+            font-size: 0.82rem; line-height: 1.7; color: var(--anthracite);
+            border-top-left-radius: 2px;
+        }
+        .weekly-wa-msg .header { font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .weekly-wa-msg .line { margin-bottom: 0.25rem; }
+        .weekly-wa-msg .divider { border: none; border-top: 1px solid rgba(0,0,0,0.06); margin: 0.6rem 0; }
+        .weekly-wa-msg .footer { font-size: 0.7rem; color: var(--slate); margin-top: 0.6rem; }
+
+        /* ===================== PRICING ===================== */
+        .pricing { padding: 6rem 2rem; background: var(--anthracite-deep); }
+        .pricing-inner { max-width: 560px; margin: 0 auto; text-align: center; }
+        .pricing .section-label { color: var(--orange-light); }
+        .pricing h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800;
+            color: var(--white); margin-bottom: 2.5rem; letter-spacing: -0.02em;
+        }
+        .pricing-card {
+            background: var(--anthracite-light); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px; padding: 3rem 2.5rem; text-align: center; position: relative;
+        }
+        .pricing-card .trial-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: var(--orange); color: white;
+            padding: 0.4rem 1.2rem; border-radius: 100px;
+            font-size: 0.8rem; font-weight: 700;
+        }
+        .price {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 3.5rem; font-weight: 800; color: var(--white); margin-bottom: 0.25rem;
+        }
+        .price span { font-size: 1.2rem; font-weight: 500; color: rgba(255,255,255,0.4); }
+        .price-note { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 2rem; }
+        .price-features { text-align: left; margin-bottom: 2rem; }
+        .price-feature {
+            display: flex; align-items: flex-start; gap: 0.75rem;
+            padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.75); font-size: 0.92rem;
+        }
+        .price-feature:last-child { border-bottom: none; }
+        .price-feature .check { color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+        .pricing .btn-primary { width: 100%; justify-content: center; padding: 1rem 2rem; font-size: 1.1rem; }
+        .pricing-guarantee { margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+        /* ===================== FINAL CTA ===================== */
+        .final-cta { padding: 6rem 2rem; background: var(--off-white); text-align: center; }
+        .final-cta-inner { max-width: 640px; margin: 0 auto; }
+        .final-cta h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+            color: var(--anthracite); line-height: 1.15; margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .final-cta p { font-size: 1.1rem; color: var(--slate); line-height: 1.7; margin-bottom: 2rem; }
+
+        /* ===================== FOOTER ===================== */
+        footer { padding: 3rem 2rem; background: var(--anthracite-deep); text-align: center; }
+        footer .nav-logo { justify-content: center; margin-bottom: 1rem; }
+        footer p { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+        footer a { color: rgba(255,255,255,0.3); text-decoration: none; }
+        footer a:hover { color: var(--orange-light); }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 768px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-sub { margin-left: auto; margin-right: auto; }
+            .hero-actions { justify-content: center; flex-wrap: wrap; }
+            .hero-proof { justify-content: center; flex-wrap: wrap; }
+            .hero-visual { order: -1; }
+            .phone-mockup { width: 260px; }
+            .float-notification, .float-hours { display: none; }
+            .pain-grid { grid-template-columns: 1fr; }
+            .pillar-grid { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .steps::before { display: none; }
+            .weekly-inner { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">flow<span>matic</span></a>
+        <a href="#pricing" class="nav-cta">Start Free Trial</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">Built for UK tradespeople</div>
+                <h1>Effortlessly win more jobs <span class="highlight">without leaving the one you're on</span></h1>
+                <p class="hero-sub">Flowmatic catches your missed calls, gets the job details over WhatsApp, and lets you quote back — all while you're still on the tools. No site visits. No phone tag. Just more paid hours in your week.</p>
+                <div class="hero-actions">
+                    <a href="#pricing" class="btn-primary">Try Free for 30 Days →</a>
+                    <a href="#how" class="btn-secondary">See how it works ↓</a>
+                </div>
+                <div class="hero-proof">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">62%</div>
+                        <div class="hero-stat-label">of trade calls go unanswered</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">£24k</div>
+                        <div class="hero-stat-label">avg lost revenue per year</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">7.5hrs</div>
+                        <div class="hero-stat-label">wasted on quoting per week</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="float-notification">
+                    <div class="icon">📞</div>
+                    <div class="text">Missed call captured<br><strong>Lead sent to WhatsApp</strong></div>
+                </div>
+                <div class="float-hours">
+                    <div class="big">+4.5hrs</div>
+                    <div class="label">saved this week</div>
+                </div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="wa-header">
+                            <div class="wa-avatar">F</div>
+                            <div>
+                                <div class="wa-name">Flowmatic</div>
+                                <div class="wa-status">online</div>
+                            </div>
+                        </div>
+                        <div class="wa-messages">
+                            <div class="wa-msg incoming">
+                                <div class="sender">Flowmatic</div>
+                                🔔 <strong>New Lead</strong><br><br>
+                                <strong>Dave M.</strong> — Leaking tap, kitchen<br>
+                                📍 SW4 · 25 min drive<br>
+                                ⏰ Available weekday mornings<br>
+                                💡 Suggested: 1-2hrs at your rate (£45-90)<br><br>
+                                <div class="wa-action-row">
+                                    <div class="wa-action-btn">ACCEPT</div>
+                                    <div class="wa-action-btn secondary">PHOTOS</div>
+                                    <div class="wa-action-btn secondary">DISMISS</div>
+                                </div>
+                                <div class="time">14:32</div>
+                            </div>
+                            <div class="wa-msg outgoing">
+                                ACCEPT 90
+                                <div class="time">14:33 ✓✓</div>
+                            </div>
+                            <div class="wa-msg incoming">
+                                <div class="sender">Flowmatic</div>
+                                ✅ Quote of £90 sent to Dave. He'll confirm here.
+                                <div class="time">14:33</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="problem">
+        <div class="problem-inner">
+            <div class="section-label">The Problem</div>
+            <h2>You're losing jobs twice</h2>
+            <p class="problem-subtitle">Once when you miss the call, and again when you waste hours visiting jobs you could have quoted remotely.</p>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="stat">62%</div>
+                    <h3>Calls go unanswered</h3>
+                    <p>You're on a job, your hands are full. The phone rings and you can't answer. By the time you call back, they've already found someone else.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="stat">85%</div>
+                    <h3>Won't call back</h3>
+                    <p>Most customers try one number and move on. Your Yell ad, your website, your Google listing — that spend is wasted if nobody picks up.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="stat">7.5hrs</div>
+                    <h3>Lost to quoting every week</h3>
+                    <p>Five site visits a week at 90 minutes each — driving, assessing, quoting. That's nearly a full day you could be earning instead.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="stat">£24k</div>
+                    <h3>Lost revenue per year</h3>
+                    <p>Missed calls, wasted visits, slow follow-ups. It adds up to thousands lost every year — work that went to someone who answered first.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TWO PILLARS -->
+    <section class="pillars">
+        <div class="pillars-inner">
+            <div class="section-label">The Solution</div>
+            <h2>Two ways Flowmatic puts money back in your pocket</h2>
+            <div class="pillar-grid">
+                <div class="pillar-card time">
+                    <div class="pillar-icon">⏱️</div>
+                    <h3>Get hours back by quoting remotely</h3>
+                    <p>For small-to-medium jobs, you don't need to visit to quote. Flowmatic gets the details and photos over WhatsApp so you can price the job from your van.</p>
+                    <div class="pillar-math">
+                        5 site visits/week × 1.5 hrs = <strong>7.5 hrs lost</strong><br>
+                        Cut half those visits = <strong>3-4 hrs recovered</strong><br>
+                        At £45/hr = <strong>£135-180/week back</strong>
+                    </div>
+                </div>
+                <div class="pillar-card leads">
+                    <div class="pillar-icon">📞</div>
+                    <h3>Stop leaking leads you've already paid for</h3>
+                    <p>Every missed call is marketing spend wasted. Flowmatic captures the caller, gets the job details, and notifies you instantly — so no lead falls through the cracks.</p>
+                    <div class="pillar-math">
+                        Average tradesperson: <strong>£200-400/month</strong> on marketing<br>
+                        62% of calls missed = <strong>£125-250/month wasted</strong><br>
+                        Flowmatic captures them for <strong>£50/month</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+        <div class="how-inner">
+            <div class="section-label">How It Works</div>
+            <h2>From missed call to quoted job in minutes</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">📞</div>
+                    <h3>Customer calls, you're busy</h3>
+                    <p>Flowmatic answers with a friendly message and texts them on WhatsApp to get the job details.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">💬</div>
+                    <h3>They describe the job</h3>
+                    <p>Customer sends details, photos, even voice notes. Our AI pulls out everything you need to know.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">🔔</div>
+                    <h3>You get a clear summary</h3>
+                    <p>Job type, location, drive time, urgency, photos — plus a suggested quote based on your rates.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">✅</div>
+                    <h3>Respond in seconds</h3>
+                    <p>Reply ACCEPT, request PHOTOS, or DISMISS. Quote goes to the customer automatically. Job won.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI -->
+    <section class="roi">
+        <div class="roi-inner">
+            <div class="section-label">The Maths</div>
+            <h2>The numbers speak for themselves</h2>
+            <p class="roi-subtitle">A typical plumber doing 8-12 jobs per week</p>
+            <div class="roi-card">
+                <div class="roi-row">
+                    <span class="roi-label">Missed calls captured per month</span>
+                    <span class="roi-value">~20 leads</span>
+                </div>
+                <div class="roi-row">
+                    <span class="roi-label">Jobs quoted remotely (no visit needed)</span>
+                    <span class="roi-value">~12 jobs</span>
+                </div>
+                <div class="roi-row">
+                    <span class="roi-label">Hours saved on site visits</span>
+                    <span class="roi-value">~18 hours</span>
+                </div>
+                <div class="roi-row">
+                    <span class="roi-label">Value of time recovered (@ £45/hr)</span>
+                    <span class="roi-value">£810</span>
+                </div>
+                <div class="roi-row">
+                    <span class="roi-label">Additional jobs won from captured leads</span>
+                    <span class="roi-value">£1,200+</span>
+                </div>
+                <div class="roi-row">
+                    <span class="roi-label strong">Flowmatic subscription</span>
+                    <span class="roi-value orange">£50/month</span>
+                </div>
+                <p class="roi-footer">Based on averages from UK trade businesses. Your results will depend on call volume and job type.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEEKLY ROI PREVIEW -->
+    <section class="weekly">
+        <div class="weekly-inner">
+            <div class="weekly-text">
+                <div class="section-label">Weekly ROI Report</div>
+                <h2>See exactly what Flowmatic earns you — every week</h2>
+                <p>Every Monday morning, you'll get a WhatsApp summary showing jobs captured, revenue won, hours saved, and your return on that £50 subscription. No dashboards to check. No apps to open.</p>
+            </div>
+            <div class="weekly-wa">
+                <div class="weekly-wa-msg">
+                    <div class="header">📊 Your Week with Flowmatic</div>
+                    <div class="line">🔔 <strong>6</strong> jobs captured</div>
+                    <div class="line">💷 <strong>£840</strong> quoted · <strong>£520</strong> won</div>
+                    <div class="line">⏱️ <strong>4.5 hours</strong> saved (3 jobs quoted without a visit)</div>
+                    <hr class="divider">
+                    <div class="line">📈 <strong>ROI this month: 10.4×</strong> your subscription</div>
+                    <div class="line">💰 Month-to-date: <strong>£1,840 earned</strong> vs <strong>£50 cost</strong></div>
+                    <hr class="divider">
+                    <div class="line">Keep it up! 💪</div>
+                    <div class="footer">⚡ Powered by flowmatic.app</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <div class="pricing-inner">
+            <div class="section-label">Pricing</div>
+            <h2>One simple price. No surprises.</h2>
+            <div class="pricing-card">
+                <div class="trial-badge">Free for 30 days</div>
+                <div class="price">£50<span>/month</span></div>
+                <p class="price-note">Cancel anytime. No lock-in.</p>
+                <div class="price-features">
+                    <div class="price-feature"><span class="check">✓</span> Unlimited missed call capture</div>
+                    <div class="price-feature"><span class="check">✓</span> AI-powered job analysis and quoting suggestions</div>
+                    <div class="price-feature"><span class="check">✓</span> WhatsApp notifications with one-tap actions</div>
+                    <div class="price-feature"><span class="check">✓</span> Photo requests for remote quoting</div>
+                    <div class="price-feature"><span class="check">✓</span> Customer replies and quote acceptance</div>
+                    <div class="price-feature"><span class="check">✓</span> Weekly ROI report on WhatsApp</div>
+                    <div class="price-feature"><span class="check">✓</span> Drive time and distance to every job</div>
+                    <div class="price-feature"><span class="check">✓</span> Dashboard with stats and lead history</div>
+                </div>
+                <a href="#" class="btn-primary">Start Your Free Month →</a>
+                <p class="pricing-guarantee">Card required for trial. Cancel before 30 days — you won't be charged.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="final-cta-inner">
+            <h2>Every missed call is a job going to someone else</h2>
+            <p>Setup takes 5 minutes over WhatsApp. No apps to install. No tech skills needed. Just forward your calls and start winning more work.</p>
+            <a href="#pricing" class="btn-primary">Try Flowmatic Free for 30 Days →</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#" class="nav-logo">flow<span>matic</span></a>
+        <p>© 2026 Vidify Ltd. All rights reserved. · <a href="#">Privacy</a> · <a href="#">Terms</a></p>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Animate elements on scroll
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pain-card, .pillar-card, .step, .roi-card, .weekly-wa').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
